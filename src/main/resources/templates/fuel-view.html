@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${fuel.name} + ' — детали'">Детали топлива</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 50%; margin: 20px 0; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f5f5f5; }
+        a { text-decoration: none; color: #007BFF; }
+    </style>
+</head>
+<body>
+
+<h1 th:text="'Топливо: ' + ${fuel.name}">Топливо</h1>
+
+<table>
+    <tr>
+        <th>Название</th>
+        <td th:text="${fuel.name}">Название</td>
+    </tr>
+    <tr>
+        <th>Цена (₽/л)</th>
+        <td th:text="${fuel.price}">0.0</td>
+    </tr>
+    <tr>
+        <th>Количество (л)</th>
+        <td th:text="${fuel.quantity}">0.0</td>
+    </tr>
+    <tr>
+        <th>Обновлено</th>
+        <td th:text="${fuel.updatedAt}">дата</td>
+    </tr>
+</table>
+
+<p><a th:href="@{/fuel}">⬅ Назад к каталогу топлива</a></p>
+
+</body>
+</html>

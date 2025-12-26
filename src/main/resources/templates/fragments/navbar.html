@@ -1,0 +1,44 @@
+<nav xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <a href="/">Главная</a> |
+    <a href="/fuel">Каталог</a> |
+    <a href="/news">Новости</a> |
+    <div th:fragment="navbar">
+        <nav>
+            <a th:href="@{/}">Главная</a> |
+            <a th:href="@{/fuel}">Топливо</a> |
+            <a th:href="@{/news}">Новости</a>
+        </nav>
+    </div>
+    <span sec:authorize="isAuthenticated()">
+        <a href="/profile">Профиль</a> |
+        <a href="/user/fuel">Мои товары</a> |
+        <a href="/logout">Выйти</a>
+    </span>
+    <nav sec:authorize="isAuthenticated()">
+        <ul>
+            <li><a th:href="@{/user/fuel}">Мои товары (топливо)</a></li>
+            <li><a th:href="@{/profile}">Профиль пользователя</a></li>
+            <li><a sec:authorize="hasAnyRole('MODERATOR','ADMIN')" href="/moderator/news">
+                Управление новостями
+            </a></li>
+            <li><a th:href="@{/logout}">Выйти</a></li>
+        </ul>
+    </nav>
+
+    <span sec:authorize="hasRole('MODERATOR')">
+        | <a href="/moderator/news">Управление новостями</a>
+    </span>
+
+    <span sec:authorize="hasRole('ADMIN')">
+        | <a href="/admin/users">Пользователи</a>
+    </span>
+    <a sec:authorize="hasAnyRole('MODERATOR','ADMIN')" href="/moderator/news">
+        Управление новостями
+    </a>
+
+    <span sec:authorize="isAnonymous()">
+        <a href="/login">Вход</a> |
+        <a href="/register">Регистрация</a>
+    </span>
+</nav>
+<hr/>

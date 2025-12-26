@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Новости</title>
+</head>
+<body>
+<h1>Новости</h1>
+
+<table border="1">
+    <tr>
+        <th>Заголовок</th>
+        <th>Содержание</th>
+        <th sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Действия</th>
+    </tr>
+    <tr th:each="n : ${newsList}">
+        <td th:text="${n.title}"></td>
+        <td th:text="${n.content}"></td>
+        <td sec:authorize="hasAnyRole('MODERATOR','ADMIN')">
+            <a th:href="@{'/moderator/news/edit/' + ${n.id}}">✏ Редактировать</a>
+            <a th:href="@{'/moderator/news/delete/' + ${n.id}}">🗑 Удалить</a>
+        </td>
+    </tr>
+</table>
+
+<a href="/moderator/news/new" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Добавить новость</a>
+</body>
+</html>

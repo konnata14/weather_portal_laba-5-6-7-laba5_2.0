@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог топлива</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 70%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+        }
+        .actions a {
+            margin: 0 5px;
+        }
+        .add-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="fragments/navbar :: navbar"></div>
+<h1>Каталог топлива</h1>
+
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Цена (₽)</th>
+        <th>Остаток (л)</th>
+        <th>Обновлено</th>
+        <th>Действия</th> <!-- Заголовок для админских кнопок -->
+    </tr>
+    <tr th:each="f : ${fuelList}">
+        <td th:text="${f.name}"></td>
+        <td th:text="${f.price}"></td>
+        <td th:text="${f.quantity}"></td>
+        <td th:text="${f.updatedAt}"></td>
+
+        <!-- Кнопки только для администратора -->
+        <td sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{'/admin/fuel/edit/' + ${f.id}}">✏</a>
+            <a th:href="@{'/admin/fuel/delete/' + ${f.id}}"
+               onclick="return confirm('Удалить топливо?')">🗑</a>
+        </td>
+    </tr>
+</table>
+
+
+<a th:if="${#authorization.expression(
+   'hasRole(''USER'') or hasRole(''MODERATOR'') or hasRole(''ADMIN'')')}"
+   href="/user/fuel/new">
+    Добавить товар
+</a>
+
+
+
+</body>
+</html>
